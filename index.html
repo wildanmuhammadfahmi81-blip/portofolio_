@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Wildan Muhammad Fahmi — Mahasiswa Informatika UIN Siber Syekh Nurjati Cirebon & Full-Stack Web Developer.">
+  <meta name="author" content="Wildan Muhammad Fahmi">
+  <title>Wildan Muhammad Fahmi — Full-Stack Web Developer &amp; UI/UX Enthusiast</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Inisialisasi Tema & Status JS Lebih Awal untuk Mencegah Kedipan -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js-enabled');
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('is-preloading');
+      }
+      try {
+        var savedTheme = localStorage.getItem('wildan-portfolio-theme');
+        var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-bs-theme', theme);
+      } catch (e) {
+        root.setAttribute('data-theme', 'dark');
+        root.setAttribute('data-bs-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- Preloader / Animasi Pembuka -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <span class="preloader-monogram">W<span class="text-accent">.</span></span>
+        <span class="preloader-name">Wildan<span class="text-accent">.</span></span>
+      </div>
+      <div class="preloader-track">
+        <div class="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indikator Progres Scroll -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky-top">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg custom-navbar" aria-label="Navigasi Utama">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#hero">
+          Wildan<span class="text-accent">.</span>
+        </a>
+
+        <!-- Kontrol Mobile: Toggle Tema + Hamburger -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="themeToggle" type="button" class="btn btn-theme-toggle" aria-label="Ganti ke mode terang" title="Ganti tema Dark / Light">
+            <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+            <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+          </button>
+
+          <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Buka menu navigasi">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarContent">
+          <ul class="navbar-nav ms-auto me-lg-3 mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#keahlian">Keahlian</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#proyek">Proyek</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pengalaman">Pengalaman</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero-section d-flex align-items-center">
+      <!-- Latar Belakang Ambient Bergerak Halus -->
+      <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-orb orb-1"></span>
+        <span class="ambient-orb orb-2"></span>
+        <span class="ambient-particles"></span>
+      </div>
+      <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7" data-reveal="up">
+            <div class="hero-badge mb-3">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Mahasiswa Informatika UINSSC &bull; Terbuka untuk Kolaborasi</span>
+            </div>
+
+            <h1 class="hero-title mb-3">
+              Halo, saya <span class="text-gradient">Wildan Muhammad Fahmi</span>
+            </h1>
+
+            <p class="hero-subtitle mb-3">
+              Full-Stack Web Developer &amp; UI/UX Enthusiast
+            </p>
+
+            <p class="hero-description mb-4">
+              Berfokus pada perancangan dan pengembangan <strong>sistem informasi berbasis web</strong> yang terstruktur, efisien, serta ramah pengguna—mulai dari arsitektur database hingga antarmuka modern yang siap digunakan.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 gap-sm-3 align-items-center hero-cta-group">
+              <a href="#proyek" class="btn btn-primary-accent btn-lg-custom">
+                <i class="bi bi-grid-1x2 me-2" aria-hidden="true"></i>Lihat Proyek
+              </a>
+              <a href="#kontak" class="btn btn-outline-accent btn-lg-custom">
+                <i class="bi bi-send me-2" aria-hidden="true"></i>Hubungi Saya
+              </a>
+              <!-- Halaman CV HTML print-friendly (siap simpan PDF atau unduh JPG asli) -->
+              <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-custom btn-lg-custom" title="Buka halaman CV Wildan Muhammad Fahmi (Cetak / Simpan PDF)">
+                <i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i>Unduh CV
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-reveal="up" data-reveal-delay="120">
+            <div class="hero-code-card">
+              <div class="code-card-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <span class="code-filename">developer.profile.json</span>
+              </div>
+              <div class="code-card-body">
+                <pre class="mb-0"><code><span class="code-brace">{</span>
+  <span class="code-key">"nama"</span>: <span class="code-str">"Wildan Muhammad Fahmi"</span>,
+  <span class="code-key">"peran"</span>: <span class="code-str">"Full-Stack Web Developer"</span>,
+  <span class="code-key">"kampus"</span>: <span class="code-str">"UIN Siber Syekh Nurjati Cirebon"</span>,
+  <span class="code-key">"fokus"</span>: [
+    <span class="code-str">"Sistem Informasi Web"</span>,
+    <span class="code-str">"Pengolahan Data &amp; SPK"</span>,
+    <span class="code-str">"UI/UX Design"</span>
+  ],
+  <span class="code-key">"stackUtama"</span>: [<span class="code-str">"PHP"</span>, <span class="code-str">"Laravel"</span>, <span class="code-str">"MySQL"</span>, <span class="code-str">"JS"</span>]
+<span class="code-brace">}</span></code></pre>
+              </div>
+              <div class="code-card-footer d-flex justify-content-between align-items-center">
+                <span class="small text-muted-custom"><i class="bi bi-geo-alt me-1 text-accent" aria-hidden="true"></i>Cirebon, Indonesia</span>
+                <span class="badge-mono">Ready to Build</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG SAYA ================= -->
+    <section id="tentang" class="section-padding section-alt">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-5" data-reveal="up">
+            <div class="about-image-wrapper mx-auto">
+              <!-- GANTI FOTO PROFIL: Ubah src ke file foto asli Anda (mis. assets/img/foto-wildan.jpg) -->
+              <img src="assets/img/poto_3x4.png" alt="Foto profil Wildan Muhammad Fahmi" class="img-fluid about-profile-img" width="480" height="540">
+              <div class="about-floating-badge">
+                <i class="bi bi-mortarboard-fill text-accent fs-4" aria-hidden="true"></i>
+                <div>
+                  <div class="fw-bold small">Mahasiswa Informatika</div>
+                  <div class="text-muted-custom extra-small">UIN Siber Syekh Nurjati Cirebon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-reveal="up" data-reveal-delay="100">
+            <div class="section-heading mb-4">
+              <span class="section-eyebrow">Tentang Saya</span>
+              <h2 class="section-title">Membangun Solusi Digital yang Fungsional &amp; Terukur</h2>
+            </div>
+
+            <p class="text-body-custom mb-3">
+              Saya adalah mahasiswa Program Studi Informatika di <strong>UIN Siber Syekh Nurjati Cirebon (UINSSC)</strong> yang memiliki ketertarikan kuat pada pengembangan aplikasi web end-to-end, pengelolaan basis data, dan perancangan pengalaman pengguna.
+            </p>
+            <p class="text-body-custom mb-4">
+              Di luar perkuliahan, saya aktif merancang <strong>sistem informasi berbasis web</strong> untuk kebutuhan organisasi dan fakultas, mengolah data untuk sistem pendukung keputusan, serta mengeksplorasi wireframe dan prototipe antarmuka agar produk digital tidak hanya berjalan baik di sisi teknis, tetapi juga nyaman digunakan.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <div class="highlight-card">
+                  <i class="bi bi-layers text-accent fs-4 mb-2 d-inline-block" aria-hidden="true"></i>
+                  <h3 class="h6 fw-bold mb-1">Web Architecture</h3>
+                  <p class="extra-small text-muted-custom mb-0">Sistem informasi terstruktur dengan PHP, Laravel &amp; MySQL.</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="highlight-card">
+                  <i class="bi bi-bar-chart-line text-accent fs-4 mb-2 d-inline-block" aria-hidden="true"></i>
+                  <h3 class="h6 fw-bold mb-1">Data &amp; SPK</h3>
+                  <p class="extra-small text-muted-custom mb-0">Implementasi clustering, SAW, dan analisis data terapan.</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="highlight-card">
+                  <i class="bi bi-vector-pen text-accent fs-4 mb-2 d-inline-block" aria-hidden="true"></i>
+                  <h3 class="h6 fw-bold mb-1">UI/UX Prototyping</h3>
+                  <p class="extra-small text-muted-custom mb-0">Desain antarmuka bersih, responsif, dan user-friendly di Figma.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEAHLIAN (TECH STACK) ================= -->
+    <section id="keahlian" class="section-padding">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5" data-reveal="up">
+          <span class="section-eyebrow">Keahlian Teknis</span>
+          <h2 class="section-title">Tech Stack &amp; Perangkat Kerja</h2>
+          <p class="section-subtitle">
+            Teknologi yang saya gunakan secara aktif untuk membangun aplikasi web, mengelola database, mengolah data, dan merancang UI/UX.
+          </p>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-3 g-3 g-md-4">
+          <div class="col" data-reveal="up" data-reveal-delay="0">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-filetype-php" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">PHP</h3>
+                <p class="skill-desc">Backend &amp; Logika Sistem</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="50">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">Laravel</h3>
+                <p class="skill-desc">Full-Stack MVC Framework</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="100">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-database" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">MySQL</h3>
+                <p class="skill-desc">Perancangan &amp; Query Relasional</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="150">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-bootstrap" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">Bootstrap 5</h3>
+                <p class="skill-desc">Layout &amp; Komponen Responsif</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="200">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-filetype-js" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">JavaScript</h3>
+                <p class="skill-desc">Interaktivitas Frontend &amp; DOM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="250">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">HTML / CSS</h3>
+                <p class="skill-desc">Semantik Web &amp; Styling Modern</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="300">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">Python</h3>
+                <p class="skill-desc">Pengolahan Data &amp; ML Dasar</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-reveal="up" data-reveal-delay="350">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-palette2" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">Figma</h3>
+                <p class="skill-desc">Wireframing &amp; UI Prototyping</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col col-12" data-reveal="up" data-reveal-delay="400">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="bi bi-git" aria-hidden="true"></i></div>
+              <div>
+                <h3 class="skill-name">Git &amp; GitHub</h3>
+                <p class="skill-desc">Version Control &amp; Kolaborasi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTOFOLIO PROYEK ================= -->
+    <section id="proyek" class="section-padding section-alt section-has-accent">
+      <div class="section-ambient-glow" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5" data-reveal="up">
+          <div class="section-heading mb-0">
+            <span class="section-eyebrow">Portofolio Pilihan</span>
+            <h2 class="section-title mb-2">Proyek yang Pernah Dibangun</h2>
+            <p class="section-subtitle mb-0">
+              Kumpulan aplikasi web, sistem pendukung keputusan, dan eksplorasi antarmuka digital.
+            </p>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="filter-group" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="btn btn-filter active" data-filter="all">Semua</button>
+            <button type="button" class="btn btn-filter" data-filter="web-app">Web App</button>
+            <button type="button" class="btn btn-filter" data-filter="uiux-data">UI/UX &amp; Data</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="projectGrid">
+          <!-- Proyek 1: SIMIFA -->
+          <div class="col-md-6 project-item" data-category="web-app" data-reveal="up" data-reveal-delay="0">
+            <article class="project-card project-tilt h-100 d-flex flex-column">
+              <div class="project-thumb">
+                <!-- GANTI SCREENSHOT: assets/img/project-simifa.svg -->
+                <img src="assets/img/project-simifa.svg" alt="Preview aplikasi SIMIFA" class="img-fluid" loading="lazy">
+                <span class="project-category-tag">Web App</span>
+              </div>
+              <div class="project-body d-flex flex-column flex-grow-1">
+                <h3 class="project-title">SIMIFA (Sistem Informasi Manajemen Inventaris Fakultas)</h3>
+                <p class="project-desc">
+                  Aplikasi web PHP &amp; MySQL untuk pelacakan aset fakultas, peminjaman multi-item, evaluasi tahunan, dan laporan PDF otomatis (Dompdf).
+                </p>
+                <div class="project-badges mb-3">
+                  <span class="tech-badge">PHP</span>
+                  <span class="tech-badge">MySQL</span>
+                  <span class="tech-badge">Bootstrap 5</span>
+                  <span class="tech-badge">Dompdf</span>
+                </div>
+                <div class="mt-auto pt-2 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-accent btn-sm-custom project-detail-btn" data-project-id="simifa">
+                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Detail Proyek
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Proyek 2: Web Portal GenBI UIN SSC -->
+          <div class="col-md-6 project-item" data-category="web-app" data-reveal="up" data-reveal-delay="90">
+            <article class="project-card project-tilt h-100 d-flex flex-column">
+              <div class="project-thumb">
+                <!-- GANTI SCREENSHOT: assets/img/project-genbi.svg -->
+                <img src="assets/img/project-genbi.svg" alt="Preview Web Portal GenBI UIN SSC" class="img-fluid" loading="lazy">
+                <span class="project-category-tag">Web App</span>
+              </div>
+              <div class="project-body d-flex flex-column flex-grow-1">
+                <h3 class="project-title">Web Portal GenBI UIN SSC</h3>
+                <p class="project-desc">
+                  Portal organisasi dengan manajemen berita, struktur kepengurusan, program kerja, dan sistem absensi kegiatan berbasis persentase poin.
+                </p>
+                <div class="project-badges mb-3">
+                  <span class="tech-badge">PHP</span>
+                  <span class="tech-badge">Laravel</span>
+                  <span class="tech-badge">MySQL</span>
+                  <span class="tech-badge">Bootstrap 5</span>
+                </div>
+                <div class="mt-auto pt-2 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-accent btn-sm-custom project-detail-btn" data-project-id="genbi">
+                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Detail Proyek
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Proyek 3: SPK Penerima Bantuan Sosial -->
+          <div class="col-md-6 project-item" data-category="web-app uiux-data" data-reveal="up" data-reveal-delay="180">
+            <article class="project-card project-tilt h-100 d-flex flex-column">
+              <div class="project-thumb">
+                <!-- GANTI SCREENSHOT: assets/img/project-spk.svg -->
+                <img src="assets/img/project-spk.svg" alt="Preview SPK Penerima Bantuan Sosial K-Means dan SAW" class="img-fluid" loading="lazy">
+                <span class="project-category-tag">Web App &bull; Data</span>
+              </div>
+              <div class="project-body d-flex flex-column flex-grow-1">
+                <h3 class="project-title">SPK Penerima Bantuan Sosial (K-Means &amp; SAW)</h3>
+                <p class="project-desc">
+                  Sistem pendukung keputusan berbasis web yang memadukan pengelompokan data K-Means Clustering dan pemeringkatan Simple Additive Weighting (SAW).
+                </p>
+                <div class="project-badges mb-3">
+                  <span class="tech-badge">PHP</span>
+                  <span class="tech-badge">MySQL</span>
+                  <span class="tech-badge">K-Means</span>
+                  <span class="tech-badge">SAW</span>
+                </div>
+                <div class="mt-auto pt-2 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-accent btn-sm-custom project-detail-btn" data-project-id="spk">
+                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Detail Proyek
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Proyek 4: Prototipe Perpustakaan Digital Mobile -->
+          <div class="col-md-6 project-item" data-category="uiux-data" data-reveal="up" data-reveal-delay="270">
+            <article class="project-card project-tilt h-100 d-flex flex-column">
+              <div class="project-thumb">
+                <!-- GANTI SCREENSHOT: assets/img/project-perpustakaan.svg -->
+                <img src="assets/img/project-perpustakaan.svg" alt="Preview Prototipe Perpustakaan Digital Mobile Figma" class="img-fluid" loading="lazy">
+                <span class="project-category-tag">UI/UX &amp; Data</span>
+              </div>
+              <div class="project-body d-flex flex-column flex-grow-1">
+                <h3 class="project-title">Prototipe Perpustakaan Digital Mobile</h3>
+                <p class="project-desc">
+                  Desain UI/UX dan wireframe interaktif aplikasi perpustakaan digital mobile yang dirancang secara menyeluruh menggunakan Figma.
+                </p>
+                <div class="project-badges mb-3">
+                  <span class="tech-badge">Figma</span>
+                  <span class="tech-badge">UI/UX Design</span>
+                  <span class="tech-badge">Wireframing</span>
+                  <span class="tech-badge">Prototype</span>
+                </div>
+                <div class="mt-auto pt-2 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-accent btn-sm-custom project-detail-btn" data-project-id="perpustakaan">
+                    <i class="bi bi-eye me-1" aria-hidden="true"></i>Detail Proyek
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGALAMAN & ORGANISASI ================= -->
+    <section id="pengalaman" class="section-padding">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5" data-reveal="up">
+          <span class="section-eyebrow">Rekam Jejak</span>
+          <h2 class="section-title">Pengalaman, Organisasi &amp; Sertifikasi</h2>
+          <p class="section-subtitle">
+            Keterlibatan aktif dalam organisasi mahasiswa, media kreatif kelembagaan, kerelawanan sosial, serta sertifikasi kompetensi nasional.
+          </p>
+        </div>
+
+        <div class="row gy-5 align-items-start">
+          <!-- Kelompok 1: Organisasi -->
+          <div class="col-lg-7">
+            <div class="experience-group-header mb-4" data-reveal="up">
+              <span class="experience-group-icon" aria-hidden="true">
+                <i class="bi bi-people-fill"></i>
+              </span>
+              <div>
+                <h3 class="h5 fw-bold mb-0">Organisasi</h3>
+                <p class="extra-small text-muted-custom mb-0">Kepemimpinan, publikasi, media kreatif &amp; pengabdian sosial</p>
+              </div>
+            </div>
+
+            <div class="timeline-wrapper timeline-wrapper-fluid">
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="0">
+                <div class="timeline-marker" aria-hidden="true">
+                  <i class="bi bi-heart-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge">Organisasi</span>
+                    <span class="timeline-period">Periode 2026&ndash;2027</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Anggota Departemen Pengabdian Masyarakat</h4>
+                  <p class="text-accent small fw-semibold mb-2">Ikatan Mahasiswa Kuningan (IMK) Wilayah Cirebon</p>
+                  <p class="text-body-custom small mb-0">
+                    Berperan aktif dalam merancang dan menjalankan program pengabdian sosial serta pemberdayaan masyarakat di daerah asal dan sekitar wilayah Cirebon.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="60">
+                <div class="timeline-marker" aria-hidden="true">
+                  <i class="bi bi-megaphone-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge">Organisasi</span>
+                    <span class="timeline-period">Divisi Pubsos</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Anggota Divisi Publikasi dan Sosialisasi (Pubsos)</h4>
+                  <p class="text-accent small fw-semibold mb-2">GenBI UIN Siber Syekh Nurjati Cirebon</p>
+                  <p class="text-body-custom small mb-0">
+                    Mengelola publikasi informasi kegiatan, pembuatan konten media sosial, serta sosialisasi program kerja dan beasiswa Bank Indonesia.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="120">
+                <div class="timeline-marker" aria-hidden="true">
+                  <i class="bi bi-camera-reels-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge">Organisasi</span>
+                    <span class="timeline-period">Kelembagaan Fakultas</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Tim Media Kreatif</h4>
+                  <p class="text-accent small fw-semibold mb-2">Fakultas Ilmu Tarbiyah dan Keguruan (FITK) UIN Siber Syekh Nurjati Cirebon</p>
+                  <p class="text-body-custom small mb-0">
+                    Memproduksi aset desain grafis, dokumentasi visual, dan materi publikasi digital untuk mendukung kegiatan akademik dan kelembagaan fakultas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="180">
+                <div class="timeline-marker" aria-hidden="true">
+                  <i class="bi bi-broadcast"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge">Organisasi</span>
+                    <span class="timeline-period">Periode 2025&ndash;2026</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Anggota Departemen Infokom</h4>
+                  <p class="text-accent small fw-semibold mb-2">Ikatan Mahasiswa Kuningan (IMK) Wilayah Cirebon</p>
+                  <p class="text-body-custom small mb-0">
+                    Mengelola saluran informasi dan komunikasi organisasi, desain publikasi, serta dokumentasi seluruh rangkaian kegiatan anggota.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="240">
+                <div class="timeline-marker" aria-hidden="true">
+                  <i class="bi bi-hand-thumbs-up-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge">Organisasi</span>
+                    <span class="timeline-period">Kabupaten Kuningan</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Anggota Departemen Sosial</h4>
+                  <p class="text-accent small fw-semibold mb-2">Komunitas Pelita Intan Muda Kabupaten Kuningan</p>
+                  <p class="text-body-custom small mb-0">
+                    Terlibat dalam aksi kerelawanan, kegiatan sosial kemasyarakatan, dan kolaborasi gerakan kepemudaan di Kabupaten Kuningan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kelompok 2: Sertifikasi & Pelatihan -->
+          <div class="col-lg-5">
+            <div class="experience-group-header mb-4" data-reveal="up">
+              <span class="experience-group-icon experience-group-icon-cert" aria-hidden="true">
+                <i class="bi bi-patch-check-fill"></i>
+              </span>
+              <div>
+                <h3 class="h5 fw-bold mb-0">Sertifikasi &amp; Pelatihan</h3>
+                <p class="extra-small text-muted-custom mb-0">Uji kompetensi nasional resmi terstandar BNSP</p>
+              </div>
+            </div>
+
+            <div class="timeline-wrapper timeline-wrapper-fluid timeline-wrapper-cert">
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="60">
+                <div class="timeline-marker timeline-marker-cert" aria-hidden="true">
+                  <i class="bi bi-award-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge timeline-badge-cert">Sertifikasi &amp; Pelatihan</span>
+                    <span class="cert-status-pill"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Kompeten</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Sertifikasi Kompetensi BNSP &mdash; Bidang Content Creator</h4>
+                  <p class="text-accent small fw-semibold mb-2">Badan Nasional Sertifikasi Profesi (Dinyatakan Kompeten)</p>
+                  <p class="text-body-custom small mb-0">
+                    Mengikuti pelatihan dan uji kompetensi nasional oleh Badan Nasional Sertifikasi Profesi (BNSP) pada bidang pembuatan konten digital kreatif dan dinyatakan kompeten.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-reveal="up" data-reveal-delay="140">
+                <div class="timeline-marker timeline-marker-cert" aria-hidden="true">
+                  <i class="bi bi-file-earmark-check-fill"></i>
+                </div>
+                <div class="timeline-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="timeline-badge timeline-badge-cert">Sertifikasi &amp; Pelatihan</span>
+                    <span class="cert-status-pill"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Kompeten</span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1">Sertifikasi Kompetensi BNSP &mdash; Bidang Microsoft Office / Aplikasi Perkantoran</h4>
+                  <p class="text-accent small fw-semibold mb-2">Badan Nasional Sertifikasi Profesi (Dinyatakan Kompeten)</p>
+                  <p class="text-body-custom small mb-0">
+                    Mengikuti pelatihan dan uji kompetensi nasional oleh Badan Nasional Sertifikasi Profesi (BNSP) dalam pengoperasian perangkat lunak Microsoft Office secara profesional dan dinyatakan kompeten.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="section-padding section-alt section-has-accent">
+      <div class="section-ambient-glow section-ambient-glow-alt" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <div class="row gy-5 align-items-start">
+          <div class="col-lg-5" data-reveal="up">
+            <div class="section-heading mb-4">
+              <span class="section-eyebrow">Mari Terhubung</span>
+              <h2 class="section-title">Diskusikan Proyek atau Peluang Kerja Sama</h2>
+              <p class="section-subtitle">
+                Terbuka untuk peluang rekrutmen IT, proyek freelance pembuatan website atau sistem informasi, serta kolaborasi riset dan organisasi.
+              </p>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <a href="https://github.com/wildanmuhammadfahmi81-blip" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <div class="contact-icon"><i class="bi bi-github" aria-hidden="true"></i></div>
+                <div>
+                  <div class="fw-semibold">GitHub</div>
+                  <div class="extra-small text-muted-custom">github.com/wildanmuhammadfahmi81-blip</div>
+                </div>
+                <i class="bi bi-arrow-up-right ms-auto text-muted-custom" aria-hidden="true"></i>
+              </a>
+
+              <!-- GANTI EMAIL: Ubah alamat email placeholder di bawah ini ke email aktif Anda -->
+              <a href="mailto:wildanmuhammadfahmi81@gmail.com" class="contact-link-card">
+                <div class="contact-icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></div>
+                <div>
+                  <div class="fw-semibold">Email</div>
+                  <div class="extra-small text-muted-custom">wildanmuhammadfahmi81@gmail.com</div>
+                </div>
+                <i class="bi bi-arrow-up-right ms-auto text-muted-custom" aria-hidden="true"></i>
+              </a>
+
+              <!-- GANTI WHATSAPP: Ubah nomor 6281234567890 ke nomor WhatsApp asli Anda -->
+              <a href="https://wa.me/6282119484482?text=Halo%20Wildan%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi." target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <div class="contact-icon"><i class="bi bi-whatsapp" aria-hidden="true"></i></div>
+                <div>
+                  <div class="fw-semibold">WhatsApp</div>
+                  <div class="extra-small text-muted-custom">+62 821-1948-4482</div>
+                </div>
+                <i class="bi bi-arrow-up-right ms-auto text-muted-custom" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-reveal="up" data-reveal-delay="120">
+            <div class="contact-form-card">
+              <h3 class="h5 fw-bold mb-1">Kirim Pesan Langsung</h3>
+              <p class="small text-muted-custom mb-4">Lengkapi formulir di bawah ini untuk memulai percakapan.</p>
+
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control custom-input" id="contactName" name="name" placeholder="Contoh: Budi Santoso" required minlength="2">
+                    <div class="invalid-feedback">Mohon masukkan nama Anda (minimal 2 karakter).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label small fw-semibold">Alamat Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control custom-input" id="contactEmail" name="email" placeholder="nama@perusahaan.com" required>
+                    <div class="invalid-feedback">Mohon masukkan alamat email yang valid.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label small fw-semibold">Topik / Keperluan <span class="text-danger">*</span></label>
+                    <select class="form-select custom-input" id="contactSubject" name="subject" required>
+                      <option value="" selected disabled>Pilih topik diskusi...</option>
+                      <option value="Peluang Rekrutmen / Magang IT">Peluang Rekrutmen / Magang IT</option>
+                      <option value="Proyek Freelance Pembuatan Web">Proyek Freelance Pembuatan Web</option>
+                      <option value="Kolaborasi Organisasi / Beasiswa">Kolaborasi Organisasi / Beasiswa</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <div class="invalid-feedback">Mohon pilih salah satu topik diskusi.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label small fw-semibold">Pesan <span class="text-danger">*</span></label>
+                    <textarea class="form-control custom-input" id="contactMessage" name="message" rows="4" placeholder="Ceritakan singkat kebutuhan proyek atau informasi yang ingin disampaikan..." required minlength="10"></textarea>
+                    <div class="invalid-feedback">Mohon tulis pesan minimal 10 karakter.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div id="formFeedback" class="d-none" role="alert" aria-live="polite"></div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary-accent btn-lg-custom">
+                      <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Kirim Pesan
+                    </button>
+                    <button type="reset" class="btn btn-ghost-custom btn-lg-custom" id="resetFormBtn">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="custom-footer py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="small text-muted-custom text-center text-md-start">
+          &copy; <span id="currentYear">2026</span> <strong>Wildan Muhammad Fahmi</strong>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <a href="https://github.com/wildanmuhammadfahmi81-blip" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub Wildan">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="mailto:wildanmuhammadfahmi81@gmail.com" class="footer-social-link" aria-label="Email Wildan">
+            <i class="bi bi-envelope"></i>
+          </a>
+          <a href="#hero" class="btn btn-sm btn-ghost-custom" aria-label="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i> Ke Atas
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DETAIL PROYEK ================= -->
+  <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header border-bottom-custom">
+          <div>
+            <span class="badge-mono mb-1 d-inline-block" id="projectModalCategory">Web App</span>
+            <h3 class="modal-title h5 fw-bold mb-0" id="projectModalTitle">Judul Proyek</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal"></button>
+        </div>
+        <div class="modal-body">
+          <img id="projectModalImage" src="" alt="" class="img-fluid rounded-3 mb-4 w-100 modal-preview-img">
+          <p class="text-body-custom mb-3" id="projectModalDesc"></p>
+
+          <h4 class="h6 fw-bold mb-2">Fitur &amp; Kontribusi Utama</h4>
+          <ul class="text-body-custom small mb-4 ps-3" id="projectModalFeatures"></ul>
+
+          <h4 class="h6 fw-bold mb-2">Teknologi yang Digunakan</h4>
+          <div class="d-flex flex-wrap gap-2" id="projectModalTags"></div>
+        </div>
+        <div class="modal-footer border-top-custom">
+          <a href="https://github.com/wildanmuhammadfahmi81-blip" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent btn-sm-custom" id="projectModalRepoLink">
+            <i class="bi bi-github me-1" aria-hidden="true"></i>Lihat di GitHub
+          </a>
+          <button type="button" class="btn btn-primary-accent btn-sm-custom" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom Script -->
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

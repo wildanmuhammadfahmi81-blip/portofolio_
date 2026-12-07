@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Wildan Muhammad Fahmi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --cv-bg: #0f172a;
+      --cv-paper: #ffffff;
+      --cv-ink: #0f172a;
+      --cv-body: #334155;
+      --cv-muted: #64748b;
+      --cv-accent: #0284c7;
+      --cv-teal: #0d9488;
+      --cv-border: #e2e8f0;
+      --cv-soft: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--cv-bg);
+      color: var(--cv-ink);
+      line-height: 1.55;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* Toolbar Atas (Tersembunyi saat dicetak) */
+    .cv-toolbar {
+      max-width: 820px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.85rem;
+      background-color: #131e33;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f1f5f9;
+    }
+
+    .cv-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-cv {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.55rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-cv:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-cv-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #14b8a6 100%);
+      color: #0b1120;
+    }
+
+    .btn-cv-outline {
+      background-color: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+    }
+
+    .btn-cv-ghost {
+      background-color: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+    }
+
+    /* Kertas A4 */
+    .cv-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--cv-paper);
+      border-radius: 0.9rem;
+      box-shadow: 0 24px 50px -16px rgba(2, 6, 23, 0.65);
+      overflow: hidden;
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 2.25rem 1.5rem;
+      background: linear-gradient(135deg, #0b1120 0%, #132238 100%);
+      color: #f8fafc;
+      border-bottom: 4px solid var(--cv-teal);
+    }
+
+    .cv-header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cv-name {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cv-role {
+      margin: 0 0 0.85rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .cv-contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .cv-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cv-contact-item i {
+      color: #2dd4bf;
+    }
+
+    .cv-contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .cv-photo {
+      width: 92px;
+      height: 112px;
+      border-radius: 0.65rem;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      background-color: #1e293b;
+      flex-shrink: 0;
+    }
+
+    .cv-body {
+      padding: 1.75rem 2.25rem 2.15rem;
+    }
+
+    .cv-section {
+      margin-bottom: 1.4rem;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cv-accent);
+      border-bottom: 1.5px solid var(--cv-border);
+      padding-bottom: 0.35rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .cv-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--cv-body);
+    }
+
+    .cv-columns {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+    }
+
+    .cv-entry {
+      margin-bottom: 0.9rem;
+    }
+
+    .cv-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .cv-entry-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cv-ink);
+    }
+
+    .cv-entry-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cv-teal);
+    }
+
+    .cv-entry-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cv-accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .cv-entry-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--cv-body);
+    }
+
+    .cv-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .cv-skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.24rem 0.55rem;
+      border-radius: 0.38rem;
+      background-color: var(--cv-soft);
+      color: var(--cv-ink);
+      border: 1px solid var(--cv-border);
+    }
+
+    .cv-cert-box {
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      border: 1px solid var(--cv-border);
+      margin-bottom: 0.6rem;
+    }
+
+    .cv-cert-box:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 720px) {
+      body {
+        padding: 0.85rem 0.65rem 2rem;
+      }
+
+      .cv-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 1.5rem 1.25rem;
+      }
+
+      .cv-body {
+        padding: 1.35rem 1.25rem 1.65rem;
+      }
+
+      .cv-columns {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .cv-toolbar {
+        padding: 0.85rem;
+      }
+    }
+
+    /* Gaya Cetak A4 / Simpan PDF */
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .cv-sheet {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .cv-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.35rem 1.6rem 1.15rem;
+      }
+
+      .cv-body {
+        padding: 1.25rem 1.6rem 1.4rem;
+      }
+
+      .cv-section {
+        margin-bottom: 1rem;
+      }
+
+      .cv-entry,
+      .cv-cert-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-toolbar no-print">
+    <div style="font-size: 0.88rem; color: #cbd5e1;">
+      <strong>Curriculum Vitae</strong> &bull; Siap cetak atau simpan sebagai PDF resmi
+    </div>
+    <div class="cv-toolbar-actions">
+      <button type="button" class="btn-cv btn-cv-primary" onclick="window.print()">
+        <i class="bi bi-printer-fill" aria-hidden="true"></i>Cetak / Simpan PDF
+      </button>
+      <a href="assets/docs/CV%20WILDAN.jpg" download="CV-Wildan-Muhammad-Fahmi.jpg" class="btn-cv btn-cv-outline">
+        <i class="bi bi-file-earmark-image" aria-hidden="true"></i>Unduh CV (.JPG)
+      </a>
+      <a href="index.html" class="btn-cv btn-cv-ghost">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>Kembali ke Portofolio
+      </a>
+    </div>
+  </div>
+
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <div class="cv-header-main">
+        <h1 class="cv-name">Wildan Muhammad Fahmi</h1>
+        <p class="cv-role">Full-Stack Web Developer &amp; UI/UX Enthusiast &bull; Mahasiswa Informatika UINSSC</p>
+        <div class="cv-contact-grid">
+          <span class="cv-contact-item"><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:wildanmuhammadfahmi81@gmail.com">wildanmuhammadfahmi81@gmail.com</a></span>
+          <span class="cv-contact-item"><i class="bi bi-telephone-fill" aria-hidden="true"></i>0821-1948-4482</span>
+          <span class="cv-contact-item"><i class="bi bi-github" aria-hidden="true"></i><a href="https://github.com/wildanmuhammadfahmi81-blip" target="_blank" rel="noopener noreferrer">github.com/wildanmuhammadfahmi81-blip</a></span>
+          <span class="cv-contact-item"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Kesambi, Kota Cirebon, Jawa Barat</span>
+        </div>
+      </div>
+      <img src="assets/img/poto_3x4.png" alt="Foto Wildan Muhammad Fahmi" class="cv-photo">
+    </header>
+
+    <div class="cv-body">
+      <section class="cv-section">
+        <h2 class="cv-section-title"><i class="bi bi-person-badge" aria-hidden="true"></i>Profil Singkat</h2>
+        <p class="cv-summary">
+          Mahasiswa aktif Program Studi Informatika di UIN Siber Syekh Nurjati Cirebon (UINSSC) yang berfokus pada pengembangan sistem informasi berbasis web, pengolahan data, serta perancangan antarmuka pengguna (UI/UX). Terbiasa bekerja dalam tim organisasi, media kreatif, dan proyek pengembangan aplikasi end-to-end dengan pendekatan yang terstruktur, teliti, dan bertanggung jawab.
+        </p>
+      </section>
+
+      <div class="cv-columns">
+        <div>
+          <section class="cv-section">
+            <h2 class="cv-section-title"><i class="bi bi-code-square" aria-hidden="true"></i>Proyek Pilihan</h2>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">SIMIFA — Manajemen Inventaris Fakultas</h3>
+                <span class="cv-entry-meta">PHP &bull; MySQL</span>
+              </div>
+              <p class="cv-entry-desc">
+                Aplikasi web pelacakan aset fakultas, peminjaman multi-item, evaluasi tahunan, dan laporan PDF otomatis menggunakan Dompdf.
+              </p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Web Portal GenBI UIN SSC</h3>
+                <span class="cv-entry-meta">Laravel &bull; Bootstrap 5</span>
+              </div>
+              <p class="cv-entry-desc">
+                Portal organisasi dengan manajemen berita, struktur kepengurusan, program kerja, dan sistem absensi kegiatan berbasis persentase poin.
+              </p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">SPK Penerima Bantuan Sosial</h3>
+                <span class="cv-entry-meta">K-Means &bull; SAW</span>
+              </div>
+              <p class="cv-entry-desc">
+                Sistem pendukung keputusan berbasis web yang menggabungkan klasterisasi K-Means dan pemeringkatan Simple Additive Weighting (SAW).
+              </p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Prototipe Perpustakaan Digital Mobile</h3>
+                <span class="cv-entry-meta">Figma &bull; UI/UX</span>
+              </div>
+              <p class="cv-entry-desc">
+                Perancangan alur pengguna, wireframe, serta prototipe interaktif aplikasi perpustakaan digital mobile.
+              </p>
+            </article>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title"><i class="bi bi-people" aria-hidden="true"></i>Pengalaman Organisasi</h2>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Anggota Departemen Pengabdian Masyarakat</h3>
+                <span class="cv-entry-meta">2026–2027</span>
+              </div>
+              <div class="cv-entry-sub">Ikatan Mahasiswa Kuningan (IMK) Wilayah Cirebon</div>
+              <p class="cv-entry-desc">Merancang dan menjalankan program pengabdian sosial serta pemberdayaan masyarakat di daerah asal dan sekitar Cirebon.</p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Anggota Divisi Publikasi &amp; Sosialisasi (Pubsos)</h3>
+              </div>
+              <div class="cv-entry-sub">GenBI UIN Siber Syekh Nurjati Cirebon</div>
+              <p class="cv-entry-desc">Mengelola publikasi informasi kegiatan, konten media sosial, serta sosialisasi program kerja dan beasiswa Bank Indonesia.</p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Tim Media Kreatif</h3>
+              </div>
+              <div class="cv-entry-sub">FITK UIN Siber Syekh Nurjati Cirebon</div>
+              <p class="cv-entry-desc">Memproduksi desain grafis, dokumentasi visual, dan materi publikasi digital untuk kegiatan akademik dan kelembagaan fakultas.</p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Anggota Departemen Infokom</h3>
+                <span class="cv-entry-meta">2025–2026</span>
+              </div>
+              <div class="cv-entry-sub">Ikatan Mahasiswa Kuningan (IMK) Wilayah Cirebon</div>
+              <p class="cv-entry-desc">Mengelola saluran informasi komunikasi organisasi, desain publikasi, dan dokumentasi kegiatan anggota.</p>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">Anggota Departemen Sosial</h3>
+              </div>
+              <div class="cv-entry-sub">Komunitas Pelita Intan Muda Kabupaten Kuningan</div>
+              <p class="cv-entry-desc">Terlibat dalam aksi kerelawanan, kegiatan sosial kemasyarakatan, dan gerakan kepemudaan di Kabupaten Kuningan.</p>
+            </article>
+          </section>
+        </div>
+
+        <div>
+          <section class="cv-section">
+            <h2 class="cv-section-title"><i class="bi bi-mortarboard" aria-hidden="true"></i>Pendidikan</h2>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">UIN Siber Syekh Nurjati Cirebon</h3>
+                <span class="cv-entry-meta">2023–Sekarang</span>
+              </div>
+              <div class="cv-entry-sub">S1 Program Studi Informatika</div>
+            </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3 class="cv-entry-title">SMK Miftahul Huda II Ciamis</h3>
+                <span class="cv-entry-meta">2020–2023</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title"><i class="bi bi-cpu" aria-hidden="true"></i>Keahlian Teknis</h2>
+            <div class="cv-skills-list">
+              <span class="cv-skill-tag">PHP</span>
+              <span class="cv-skill-tag">Laravel</span>
+              <span class="cv-skill-tag">MySQL</span>
+              <span class="cv-skill-tag">Bootstrap 5</span>
+              <span class="cv-skill-tag">JavaScript</span>
+              <span class="cv-skill-tag">HTML / CSS</span>
+              <span class="cv-skill-tag">Python</span>
+              <span class="cv-skill-tag">Figma</span>
+              <span class="cv-skill-tag">Git &amp; GitHub</span>
+              <span class="cv-skill-tag">Microsoft Office</span>
+              <span class="cv-skill-tag">Content Creation</span>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title"><i class="bi bi-patch-check" aria-hidden="true"></i>Sertifikasi Kompetensi</h2>
+            <div class="cv-cert-box">
+              <h3 class="cv-entry-title">BNSP — Bidang Content Creator</h3>
+              <div class="cv-entry-sub" style="margin-bottom: 0.15rem;">Dinyatakan Kompeten</div>
+              <p class="cv-entry-desc">Uji kompetensi nasional pembuatan konten digital kreatif oleh Badan Nasional Sertifikasi Profesi.</p>
+            </div>
+            <div class="cv-cert-box">
+              <h3 class="cv-entry-title">BNSP — Microsoft Office / Aplikasi Perkantoran</h3>
+              <div class="cv-entry-sub" style="margin-bottom: 0.15rem;">Dinyatakan Kompeten</div>
+              <p class="cv-entry-desc">Uji kompetensi nasional pengoperasian perangkat lunak perkantoran profesional oleh BNSP.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

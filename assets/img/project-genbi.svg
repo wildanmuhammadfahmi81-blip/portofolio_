@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Preview Web Portal GenBI UIN SSC">
+  <defs>
+    <linearGradient id="genbiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09152b"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="genbiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#genbiBg)"/>
+
+  <!-- Browser Container -->
+  <rect x="44" y="36" width="712" height="408" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <rect x="44" y="36" width="712" height="46" rx="16" fill="#172554" fill-opacity="0.5"/>
+  <text x="72" y="65" fill="#38bdf8" font-family="sans-serif" font-size="15" font-weight="700">GenBI UIN SSC</text>
+  <rect x="440" y="54" width="54" height="8" rx="4" fill="#64748b"/>
+  <rect x="510" y="54" width="54" height="8" rx="4" fill="#64748b"/>
+  <rect x="580" y="54" width="54" height="8" rx="4" fill="#64748b"/>
+  <rect x="652" y="48" width="80" height="22" rx="11" fill="url(#genbiGrad)"/>
+
+  <!-- Hero Banner inside portal -->
+  <rect x="72" y="102" width="656" height="122" rx="14" fill="#1e293b" stroke="#334155"/>
+  <rect x="96" y="124" width="110" height="20" rx="10" fill="#0ea5e9" fill-opacity="0.2"/>
+  <text x="151" y="138" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="10" font-weight="600">PORTAL ORGANISASI</text>
+  <text x="96" y="170" fill="#f8fafc" font-family="sans-serif" font-size="20" font-weight="700">Generasi Baru Indonesia — UIN SSC</text>
+  <text x="96" y="196" fill="#94a3b8" font-family="sans-serif" font-size="12">Berita Kegiatan • Struktur Pengurus • Program Kerja • Absensi Poin</text>
+
+  <!-- Bottom 3 Widgets -->
+  <rect x="72" y="246" width="204" height="170" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="90" y="274" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="600">Poin Keaktifan</text>
+  <circle cx="174" cy="340" r="42" fill="none" stroke="#334155" stroke-width="10"/>
+  <circle cx="174" cy="340" r="42" fill="none" stroke="url(#genbiGrad)" stroke-width="10" stroke-dasharray="220 264" stroke-linecap="round" transform="rotate(-90 174 340)"/>
+  <text x="174" y="346" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="700">86%</text>
+
+  <rect x="298" y="246" width="204" height="170" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="316" y="274" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="600">Berita &amp; Artikel</text>
+  <rect x="316" y="294" width="168" height="44" rx="8" fill="#0f172a"/>
+  <rect x="328" y="306" width="110" height="8" rx="4" fill="#38bdf8"/>
+  <rect x="328" y="322" width="140" height="6" rx="3" fill="#475569"/>
+  <rect x="316" y="350" width="168" height="44" rx="8" fill="#0f172a"/>
+  <rect x="328" y="362" width="96" height="8" rx="4" fill="#2dd4bf"/>
+  <rect x="328" y="378" width="132" height="6" rx="3" fill="#475569"/>
+
+  <rect x="524" y="246" width="204" height="170" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="542" y="274" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="600">Struktur &amp; Proker</text>
+  <rect x="542" y="294" width="76" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+  <circle cx="580" cy="313" r="10" fill="#38bdf8" opacity="0.8"/>
+  <rect x="556" y="329" width="48" height="6" rx="3" fill="#64748b"/>
+  <rect x="632" y="294" width="76" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+  <circle cx="670" cy="313" r="10" fill="#2dd4bf" opacity="0.8"/>
+  <rect x="646" y="329" width="48" height="6" rx="3" fill="#64748b"/>
+  <rect x="542" y="358" width="166" height="36" rx="8" fill="#0f172a"/>
+  <text x="625" y="381" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11">Divisi &amp; Timeline Proker</text>
+</svg>

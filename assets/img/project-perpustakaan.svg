@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Preview Prototipe Perpustakaan Digital Mobile dengan Figma">
+  <defs>
+    <linearGradient id="uiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1325"/>
+      <stop offset="100%" stop-color="#112738"/>
+    </linearGradient>
+    <linearGradient id="uiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#uiBg)"/>
+
+  <!-- Figma Canvas Grid Dots -->
+  <g fill="#38bdf8" opacity="0.14">
+    <circle cx="80" cy="80" r="2"/><circle cx="140" cy="80" r="2"/><circle cx="200" cy="80" r="2"/>
+    <circle cx="620" cy="400" r="2"/><circle cx="680" cy="400" r="2"/><circle cx="740" cy="400" r="2"/>
+  </g>
+
+  <!-- Phone Frame 1 (Catalog) -->
+  <rect x="132" y="54" width="186" height="372" rx="28" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <rect x="196" y="68" width="58" height="8" rx="4" fill="#1e293b"/>
+  <text x="154" y="108" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">E-Library</text>
+  <rect x="154" y="122" width="142" height="28" rx="8" fill="#1e293b"/>
+  <text x="166" y="140" fill="#64748b" font-family="sans-serif" font-size="10">Cari buku atau jurnal...</text>
+  <rect x="154" y="166" width="66" height="92" rx="10" fill="url(#uiGrad)" opacity="0.85"/>
+  <rect x="230" y="166" width="66" height="92" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="154" y="274" width="142" height="56" rx="10" fill="#1e293b"/>
+  <rect x="166" y="288" width="90" height="8" rx="4" fill="#38bdf8"/>
+  <rect x="166" y="306" width="112" height="6" rx="3" fill="#64748b"/>
+  <rect x="154" y="344" width="142" height="56" rx="10" fill="#1e293b"/>
+  <rect x="166" y="358" width="80" height="8" rx="4" fill="#2dd4bf"/>
+  <rect x="166" y="376" width="104" height="6" rx="3" fill="#64748b"/>
+
+  <!-- Connector Arrow -->
+  <path d="M324 220 C354 220, 354 220, 384 220" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+  <circle cx="384" cy="220" r="4" fill="#38bdf8"/>
+
+  <!-- Phone Frame 2 (Book Detail & Reader) -->
+  <rect x="392" y="42" width="196" height="396" rx="30" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="460" y="56" width="60" height="8" rx="4" fill="#1e293b"/>
+  <rect x="424" y="84" width="132" height="152" rx="14" fill="url(#uiGrad)" opacity="0.9"/>
+  <text x="490" y="164" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">DIGITAL</text>
+  <text x="490" y="184" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">BOOK</text>
+  <rect x="424" y="254" width="132" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="444" y="274" width="92" height="8" rx="4" fill="#64748b"/>
+  <rect x="424" y="302" width="132" height="44" rx="10" fill="#1e293b"/>
+  <text x="490" y="328" text-anchor="middle" fill="#2dd4bf" font-family="sans-serif" font-size="11" font-weight="600">Tersedia • 4.9 ★</text>
+  <rect x="424" y="362" width="132" height="40" rx="12" fill="url(#uiGrad)"/>
+  <text x="490" y="387" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Pinjam &amp; Baca</text>
+
+  <!-- Figma Component Pill -->
+  <rect x="614" y="148" width="144" height="184" rx="14" fill="#0f172a" stroke="#334155"/>
+  <text x="632" y="176" fill="#38bdf8" font-family="monospace" font-size="11">UI Kit &amp; Flow</text>
+  <rect x="632" y="196" width="108" height="24" rx="6" fill="#1e293b"/>
+  <text x="686" y="212" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="10">Wireframe Lo-Fi</text>
+  <rect x="632" y="232" width="108" height="24" rx="6" fill="#1e293b"/>
+  <text x="686" y="248" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="10">Design System</text>
+  <rect x="632" y="268" width="108" height="24" rx="6" fill="#14b8a6" fill-opacity="0.2"/>
+  <text x="686" y="284" text-anchor="middle" fill="#2dd4bf" font-family="sans-serif" font-size="10">Prototype Flow</text>
+</svg>
